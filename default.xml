@@ -6,6 +6,7 @@
   <remote fetch="https://git.openembedded.org"              name="openembedded"   alias="origin"/>
   <remote fetch="https://git.yoctoproject.org"              name="yocto"          alias="origin"/>
   <remote fetch="https://github.com/chargebyte"             name="chargebyte"     alias="origin"/>
+  <remote fetch="https://github.com/mhei"                   name="mhei"           alias="origin"/>
   <remote fetch="https://github.com/rauc"                   name="rauc"           alias="origin"/>
   <remote fetch="https://code.qt.io/yocto"                  name="qt6"            alias="origin"/>
   <remote fetch="https://github.com/nymea"                  name="nymea"          alias="origin"/>
@@ -28,7 +29,7 @@
   <project remote="chargebyte"     revision="wrynose"   name="meta-chargebyte"            path="source/meta-chargebyte"/>
   <project remote="chargebyte"     revision="wrynose"   name="meta-chargebyte-distro"     path="source/meta-chargebyte-distro"/>
 
-  <project remote="chargebyte"     revision="wrynose"   name="chargebyte-bsp"             path="chargebyte-bsp">
+  <project remote="mhei"           revision="wrynose"   name="chargebyte-bsp"             path="chargebyte-bsp">
     <linkfile dest="build/conf" src="conf"/>
   </project>
 

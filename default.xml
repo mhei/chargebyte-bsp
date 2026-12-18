@@ -1,26 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-  <default sync-j="4" revision="kirkstone"/>
+  <default sync-j="4" revision="wrynose"/>
 
   <!-- remote repository definitions -->
-  <remote fetch="https://git.yoctoproject.org" name="yocto" alias="origin"/>
-  <remote fetch="https://github.com/openembedded" name="oe" alias="origin"/>
-  <remote fetch="https://github.com/chargebyte" name="chargebyte" alias="origin"/>
-  <remote fetch="https://github.com/rauc" name="rauc" alias="origin"/>
-  <remote fetch="https://github.com/meta-qt5" name="qt5" alias="origin"/>
-  <remote fetch="https://github.com/nymea" name="nymea" alias="origin"/>
+  <remote fetch="https://git.openembedded.org"              name="openembedded"   alias="origin"/>
+  <remote fetch="https://git.yoctoproject.org"              name="yocto"          alias="origin"/>
+  <remote fetch="https://github.com/chargebyte"             name="chargebyte"     alias="origin"/>
+  <remote fetch="https://github.com/rauc"                   name="rauc"           alias="origin"/>
+  <remote fetch="https://code.qt.io/yocto"                  name="qt6"            alias="origin"/>
+  <remote fetch="https://github.com/nymea"                  name="nymea"          alias="origin"/>
 
-  <!-- project definitions -->
-  <project remote="yocto"        revision="kirkstone"                                name="poky"                     path="source"/>
-  <project remote="yocto"        revision="kirkstone"                                name="meta-freescale"           path="source/meta-freescale"/>
-  <project remote="oe"           revision="kirkstone"                                name="meta-openembedded"        path="source/meta-openembedded"/>
-  <project remote="yocto"        revision="kirkstone"                                name="meta-security"            path="source/meta-security"/>
-  <project remote="chargebyte"   revision="kirkstone"                                name="meta-chargebyte"          path="source/meta-chargebyte"/>
-  <project remote="chargebyte"   revision="kirkstone"                                name="meta-chargebyte-distro"   path="source/meta-chargebyte-distro"/>
-  <project remote="rauc"         revision="2eb0d2af94c63f4bc5b52e5f7c5a36000bfd7016" name="meta-rauc"                path="source/meta-rauc"/>
-  <project remote="qt5"          revision="kirkstone"                                name="meta-qt5"                 path="source/meta-qt5"/>
-  <project remote="nymea"        revision="kirkstone"                                name="meta-nymea"               path="source/meta-nymea"/>
-  <project remote="chargebyte"   revision="kirkstone"                                name="chargebyte-bsp"           path="chargebyte-bsp">
+  <!-- OE-Core, BitBake and meta-yocto repositories -->
+  <project remote="openembedded"   revision="wrynose"   name="openembedded-core"          path="source/openembedded-core"/>
+  <project remote="openembedded"   revision="2.18"      name="bitbake"                    path="source/bitbake"/>
+  <project remote="yocto"          revision="wrynose"   name="meta-yocto"                 path="source/meta-yocto"/>
+
+  <!-- public layers -->
+  <project remote="openembedded"   revision="wrynose"   name="meta-openembedded"          path="source/meta-openembedded"/>
+  <project remote="yocto"          revision="wrynose"   name="meta-freescale"             path="source/meta-freescale"/>
+  <project remote="yocto"          revision="wrynose"   name="meta-virtualization"        path="source/meta-virtualization"/>
+  <project remote="yocto"          revision="wrynose"   name="meta-security"              path="source/meta-security"/>
+  <project remote="rauc"           revision="wrynose"   name="meta-rauc"                  path="source/meta-rauc"/>
+  <project remote="qt6"            revision="6.11.1"    name="meta-qt6.git"               path="source/meta-qt6"/>
+  <project remote="nymea"          revision="wrynose"   name="meta-nymea"                 path="source/meta-nymea"/>
+
+  <!-- chargebyte layers -->
+  <project remote="chargebyte"     revision="wrynose"   name="meta-chargebyte"            path="source/meta-chargebyte"/>
+  <project remote="chargebyte"     revision="wrynose"   name="meta-chargebyte-distro"     path="source/meta-chargebyte-distro"/>
+
+  <project remote="chargebyte"     revision="wrynose"   name="chargebyte-bsp"             path="chargebyte-bsp">
     <linkfile dest="build/conf" src="conf"/>
   </project>
 
